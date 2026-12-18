@@ -63,6 +63,13 @@ requires project access.
 
 ![Timing chart from Langfuse observations](docs/langfuse_traces/timing.svg)
 
+### Langfuse screenshots
+
+[Observations dashboard](docs/langfuse_traces/dashboard.png) shows 10 chains and 3 generations.
+The [workflow graph](docs/langfuse_traces/workflow.png) shows the order of the three steps.
+
+![Trace tree showing skill extraction, scoring and question generation in 17.54 seconds](docs/langfuse_traces/trace.png)
+
 ## Tracing
 
 Set the project credentials and regional host in `.env` using [.env.example](.env.example).
