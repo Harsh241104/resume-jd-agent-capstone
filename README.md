@@ -8,9 +8,9 @@ The app lists covered and missing skills, calculates coverage and generates five
 **Orchestration pattern** - Sequential LangGraph workflow with three stages:
 skill extraction -> deterministic overlap scoring -> interview question generation.
 
-## 10-minute demo video
+## Video Link
 
-Google Drive link (Anyone with the link, Viewer) - ______________________________
+[Watch on Google Drive](https://drive.google.com/file/d/1788xyRzq0fEjZtQ0lZFeIGXeb8jVYC_z/view?usp=sharing)
 
 ## Project File Architecture
 
