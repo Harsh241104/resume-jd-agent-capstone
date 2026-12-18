@@ -5,9 +5,26 @@
 Compare a resume with a job description to identify requirements worth practising.
 The app lists covered and missing skills, calculates coverage and generates five interview questions.
 
+**Orchestration pattern** - Sequential LangGraph workflow with three stages:
+skill extraction -> deterministic overlap scoring -> interview question generation.
+
+## 10-minute demo video
+
+Google Drive link (Anyone with the link, Viewer) - ______________________________
+
 ## Run locally
 
-Use Python 3.11+ and a running Ollama service. From the repository root in PowerShell:
+No ingestion or seeding is required. The agent reads the supplied resume and JD directly.
+Sample inputs are included in [data](data/) and evaluation cases in [eval/dataset.json](eval/dataset.json).
+
+With Python 3.11+ and Ollama installed and the Ollama service running, run this single command from the repository root in PowerShell:
+
+```powershell
+powershell -NoProfile -File .\run.ps1
+```
+
+
+Equivalent manual steps in PowerShell:
 
 ```powershell
 ollama pull qwen3:4b
@@ -50,7 +67,7 @@ The app runs locally without Langfuse credentials.
 .\.venv\Scripts\python.exe -m eval.run_eval
 ```
 
-The evaluator runs the live graph on [10 distinct synthetic pairs](eval/dataset.json).
+The [evaluation script](eval/run_eval.py) runs the live graph on [10 distinct synthetic pairs](eval/dataset.json).
 Expected scores come from counting explicitly listed requirements by hand.
 A case passes if the absolute score error is at most 0.15 and there are exactly
 five nonempty questions. Exceptions count as failures. [Results](eval/results.json)
