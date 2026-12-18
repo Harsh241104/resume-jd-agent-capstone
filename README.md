@@ -12,6 +12,49 @@ skill extraction -> deterministic overlap scoring -> interview question generati
 
 Google Drive link (Anyone with the link, Viewer) - ______________________________
 
+## Project File Architecture
+
+Start with [src/app.py](src/app.py) for the interface and [src/agent/graph.py](src/agent/graph.py) for the three analysis steps.
+
+```text
+resume-jd-agent-capstone/
+├── README.md                    Setup, workflow and evaluation summary
+├── .env.example                 Template for Ollama and Langfuse settings
+├── .gitignore                   Excludes secrets and local output
+├── pyproject.toml               Python dependencies and package configuration
+├── run.ps1                      PowerShell setup and launch script
+├── data/
+│   ├── resumes/                 Sample resume texts
+│   ├── job_descriptions/        Sample job requirements
+│   └── sample_queries.json      Example resume and job description pairs
+├── src/
+│   ├── __init__.py              Application package
+│   ├── app.py                   Streamlit inputs, results and report download
+│   ├── config.py                Model, runtime and tracing settings
+│   ├── models.py                Pydantic schemas for structured results
+│   ├── prompts.py               Skill extraction and interview prompts
+│   ├── tracing.py               Langfuse client and callback setup
+│   └── agent/
+│       ├── __init__.py          Agent package
+│       ├── graph.py             LangGraph nodes and execution order
+│       ├── tools.py             Skill normalization and overlap scoring
+│       └── mcp_server.py        Optional FastMCP server for scoring and saving
+├── eval/
+│   ├── __init__.py              Evaluation package
+│   ├── dataset.json             Test inputs and expected coverage scores
+│   ├── run_eval.py              Runs the graph and checks each result
+│   ├── results.json             Recorded scores, questions and timings
+│   └── failure_case.md          Analysis of the React extraction error
+└── docs/
+    └── langfuse_traces/
+        ├── README.md            Trace inspection guide
+        ├── dashboard.png        Observation counts by type
+        ├── trace.png            Execution tree and model calls
+        ├── workflow.png         Graph of the three analysis steps
+        ├── timing.svg           Execution timeline
+        └── observations.json    Sanitized Langfuse observation data
+```
+
 ## Run locally
 
 No ingestion or seeding is required. The agent reads the supplied resume and JD directly.
