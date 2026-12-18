@@ -1,0 +1,134 @@
+{
+  "traceId": "c405835b2c0f27933d1c2292b712a3b6",
+  "observations": [
+    {
+      "name": "Resume JD verification",
+      "type": "CHAIN",
+      "startTime": "2026-12-18T03:27:51.126Z",
+      "endTime": "2026-12-18T03:28:08.664Z",
+      "model": "",
+      "usageDetails": {},
+      "level": "DEFAULT"
+    },
+    {
+      "name": "extract_skills",
+      "type": "CHAIN",
+      "startTime": "2026-12-18T03:27:51.128Z",
+      "endTime": "2026-12-18T03:28:00.613Z",
+      "model": "",
+      "usageDetails": {},
+      "level": "DEFAULT"
+    },
+    {
+      "name": "RunnableSequence",
+      "type": "CHAIN",
+      "startTime": "2026-12-18T03:27:51.792Z",
+      "endTime": "2026-12-18T03:27:59.002Z",
+      "model": "",
+      "usageDetails": {},
+      "level": "DEFAULT"
+    },
+    {
+      "name": "ChatOllama",
+      "type": "GENERATION",
+      "startTime": "2026-12-18T03:27:51.799Z",
+      "endTime": "2026-12-18T03:27:59.001Z",
+      "model": "qwen3:4b",
+      "usageDetails": {
+        "input": 80,
+        "output": 27,
+        "total": 107
+      },
+      "level": "DEFAULT"
+    },
+    {
+      "name": "PydanticOutputParser",
+      "type": "CHAIN",
+      "startTime": "2026-12-18T03:27:59.001Z",
+      "endTime": "2026-12-18T03:27:59.002Z",
+      "model": "",
+      "usageDetails": {},
+      "level": "DEFAULT"
+    },
+    {
+      "name": "RunnableSequence",
+      "type": "CHAIN",
+      "startTime": "2026-12-18T03:27:59.002Z",
+      "endTime": "2026-12-18T03:28:00.612Z",
+      "model": "",
+      "usageDetails": {},
+      "level": "DEFAULT"
+    },
+    {
+      "name": "ChatOllama",
+      "type": "GENERATION",
+      "startTime": "2026-12-18T03:27:59.003Z",
+      "endTime": "2026-12-18T03:28:00.611Z",
+      "model": "qwen3:4b",
+      "usageDetails": {
+        "input": 81,
+        "output": 28,
+        "total": 109
+      },
+      "level": "DEFAULT"
+    },
+    {
+      "name": "PydanticOutputParser",
+      "type": "CHAIN",
+      "startTime": "2026-12-18T03:28:00.611Z",
+      "endTime": "2026-12-18T03:28:00.612Z",
+      "model": "",
+      "usageDetails": {},
+      "level": "DEFAULT"
+    },
+    {
+      "name": "score_gap",
+      "type": "CHAIN",
+      "startTime": "2026-12-18T03:28:00.613Z",
+      "endTime": "2026-12-18T03:28:00.614Z",
+      "model": "",
+      "usageDetails": {},
+      "level": "DEFAULT"
+    },
+    {
+      "name": "generate_questions",
+      "type": "CHAIN",
+      "startTime": "2026-12-18T03:28:00.614Z",
+      "endTime": "2026-12-18T03:28:08.664Z",
+      "model": "",
+      "usageDetails": {},
+      "level": "DEFAULT"
+    },
+    {
+      "name": "RunnableSequence",
+      "type": "CHAIN",
+      "startTime": "2026-12-18T03:28:01.123Z",
+      "endTime": "2026-12-18T03:28:08.663Z",
+      "model": "",
+      "usageDetails": {},
+      "level": "DEFAULT"
+    },
+    {
+      "name": "ChatOllama",
+      "type": "GENERATION",
+      "startTime": "2026-12-18T03:28:01.125Z",
+      "endTime": "2026-12-18T03:28:08.662Z",
+      "model": "qwen3:4b",
+      "usageDetails": {
+        "input": 93,
+        "output": 100,
+        "total": 193
+      },
+      "level": "DEFAULT"
+    },
+    {
+      "name": "PydanticOutputParser",
+      "type": "CHAIN",
+      "startTime": "2026-12-18T03:28:08.662Z",
+      "endTime": "2026-12-18T03:28:08.663Z",
+      "model": "",
+      "usageDetails": {},
+      "level": "DEFAULT"
+    }
+  ]
+}

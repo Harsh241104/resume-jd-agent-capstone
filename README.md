@@ -53,6 +53,16 @@ Each successful live run replaces the local file `output/prep_sheet.json`.
 The graph calls Python scoring directly. An optional standalone MCP server exposes
 scoring and report saving over stdio via `python -m src.agent.mcp_server`.
 
+## Langfuse trace proof
+
+A separate live run of case-01 recorded 13 observations in 17.538 seconds.
+Three Qwen3 calls used 254 input and 155 output tokens. The graph returned
+75% coverage and five interview questions. The [sanitized API export](docs/langfuse_traces/observations.json)
+contains timestamps and usage counts. The [original trace](https://cloud.langfuse.com/project/cmxsf33k802ciad0es1ku3xpb/traces/c405835b2c0f27933d1c2292b712a3b6)
+requires project access.
+
+![Timing chart from Langfuse observations](docs/langfuse_traces/timing.svg)
+
 ## Tracing
 
 Set the project credentials and regional host in `.env` using [.env.example](.env.example).
