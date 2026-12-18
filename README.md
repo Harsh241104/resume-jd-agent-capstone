@@ -1,0 +1,70 @@
+# Resume vs JD | Skill gap and interview prep
+
+**AI Agents track** · Streamlit, LangGraph, Ollama Qwen3 4B and Langfuse
+
+Compare a resume with a job description to identify requirements worth practising.
+The app lists covered and missing skills, calculates coverage and generates five interview questions.
+
+## Run locally
+
+Use Python 3.11+ and a running Ollama service. From the repository root in PowerShell:
+
+```powershell
+ollama pull qwen3:4b
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e .
+if (!(Test-Path .env)) { Copy-Item .env.example .env }
+.\.venv\Scripts\python.exe -m streamlit run src/app.py
+```
+
+Open the local URL printed by Streamlit. **Demo mode** displays a fixed example
+with 6 of 10 requirements matched (60%). It makes no model calls or traces.
+For a live run, turn demo mode off, paste both texts or upload TXT, Markdown,
+text-based PDF or DOCX files, then select **Analyze**. Try the synthetic examples
+in [data](data/sample_queries.json). Download the report before closing the tab.
+Each successful live run replaces the local file `output/prep_sheet.json`.
+
+## How the agent works
+
+1. [LangGraph](src/agent/graph.py) calls Qwen3 twice to extract resume and JD skills
+   into Pydantic models. Thinking is disabled and temperature is zero.
+2. [Python scoring](src/agent/tools.py) trims whitespace, ignores case and removes
+   duplicates. Coverage is the number of matched JD skills divided by the number
+   of distinct JD skills. An empty requirement list scores zero.
+3. Qwen3 uses the extracted lists and gaps to generate interview questions.
+   The [Streamlit UI](src/app.py) displays the result and retains it across reruns
+   while the inputs stay the same.
+
+The graph calls Python scoring directly. An optional standalone MCP server exposes
+scoring and report saving over stdio via `python -m src.agent.mcp_server`.
+
+## Tracing
+
+Set the project credentials and regional host in `.env` using [.env.example](.env.example).
+Restart Streamlit after changing credentials. In live mode, enable **Send inputs and
+model outputs to Langfuse** for a synthetic example. See the
+[trace walkthrough](docs/langfuse_traces/README.md). Leave this disabled for private resumes.
+The app runs locally without Langfuse credentials.
+
+## Evaluation
+
+```powershell
+.\.venv\Scripts\python.exe -m eval.run_eval
+```
+
+The evaluator runs the live graph on [10 distinct synthetic pairs](eval/dataset.json).
+Expected scores come from counting explicitly listed requirements by hand.
+A case passes if the absolute score error is at most 0.15 and there are exactly
+five nonempty questions. Exceptions count as failures. [Results](eval/results.json)
+include extracted skills, generated questions, scores and wall time per case.
+The first case can include model loading and queue time. Evaluation does not
+send traces to Langfuse.
+
+**Measured result: 9/10 passed (90%).** Median elapsed time was 17.91 seconds. Case 01 waited behind an existing request. Case 03 failed when the model substituted JavaScript for React.
+
+## Limitations
+
+The score measures keyword coverage. It cannot establish proficiency, experience
+or suitability for a job. Different names for equivalent skills can reduce the
+score. The tests use short inputs and do not grade question quality. Scanned
+PDFs require OCR before upload. See the [engineering notes](eval/failure_case.md).

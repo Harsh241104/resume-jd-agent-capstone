@@ -1,0 +1,2 @@
+Software engineer with 3 years of Python, SQL, FastAPI, Docker, Git, REST APIs,
+unit testing, PostgreSQL, and AWS experience.

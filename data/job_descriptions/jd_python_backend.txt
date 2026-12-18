@@ -1,0 +1,2 @@
+We need a backend engineer with Python, FastAPI, PostgreSQL, Docker, Kubernetes,
+AWS, REST APIs, Git, unit testing, and system design.

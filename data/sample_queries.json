@@ -1,0 +1,4 @@
+[
+  {"name": "Python backend role", "resume_file": "data/resumes/resume_python.txt", "jd_file": "data/job_descriptions/jd_python_backend.txt"},
+  {"name": "Data analyst role", "resume_file": "data/resumes/resume_data.txt", "jd_file": "data/job_descriptions/jd_data_analyst.txt"}
+]

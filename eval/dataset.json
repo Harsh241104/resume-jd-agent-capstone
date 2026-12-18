@@ -1,0 +1,62 @@
+[
+  {
+    "id": "case-01",
+    "resume_text": "Backend developer using Python, FastAPI, SQL and Git.",
+    "jd_text": "Required skills: Python, FastAPI, SQL, Docker.",
+    "expected_overlap": 0.75
+  },
+  {
+    "id": "case-02",
+    "resume_text": "Analyst with Excel and Tableau.",
+    "jd_text": "Required skills: SQL, Excel, Tableau, Python.",
+    "expected_overlap": 0.5
+  },
+  {
+    "id": "case-03",
+    "resume_text": "Frontend engineer using React, TypeScript, CSS and HTML.",
+    "jd_text": "Required skills: React, TypeScript, CSS, HTML.",
+    "expected_overlap": 1
+  },
+  {
+    "id": "case-04",
+    "resume_text": "Designer using Figma and Photoshop.",
+    "jd_text": "Required skills: Linux, Docker, Kubernetes, AWS.",
+    "expected_overlap": 0
+  },
+  {
+    "id": "case-05",
+    "resume_text": "Engineer using Java and Spring Boot.",
+    "jd_text": "Required skills: Java, Kafka, Redis, PostgreSQL.",
+    "expected_overlap": 0.25
+  },
+  {
+    "id": "case-06",
+    "resume_text": "Cloud engineer using AWS, Terraform and Linux.",
+    "jd_text": "Required skills: Linux, AWS, Terraform, Kubernetes, Docker.",
+    "expected_overlap": 0.6
+  },
+  {
+    "id": "case-07",
+    "resume_text": "QA engineer testing with Selenium, Python and pytest.",
+    "jd_text": "Required skills: Selenium, Python, pytest, Git, Jenkins, SQL.",
+    "expected_overlap": 0.5
+  },
+  {
+    "id": "case-08",
+    "resume_text": "Data scientist using Python, pandas, NumPy and PyTorch.",
+    "jd_text": "Required skills: Python, pandas, NumPy, PyTorch, Spark.",
+    "expected_overlap": 0.8
+  },
+  {
+    "id": "case-09",
+    "resume_text": "Mobile developer using Kotlin, Android and Git.",
+    "jd_text": "Required skills: Android, Kotlin, Firebase.",
+    "expected_overlap": 0.6667
+  },
+  {
+    "id": "case-10",
+    "resume_text": "Database administrator with Oracle and SQL.",
+    "jd_text": "Required skills: SQL, MySQL, PostgreSQL.",
+    "expected_overlap": 0.3333
+  }
+]

@@ -1,0 +1,340 @@
+{
+  "model": "qwen3:4b",
+  "passed": 9,
+  "completed": 10,
+  "total": 10,
+  "results": [
+    {
+      "id": "case-01",
+      "expected": 0.75,
+      "passed": true,
+      "resume_skills": [
+        "FastAPI",
+        "Git",
+        "Python",
+        "SQL"
+      ],
+      "jd_skills": [
+        "Docker",
+        "FastAPI",
+        "Python",
+        "SQL"
+      ],
+      "covered_skills": [
+        "FastAPI",
+        "Python",
+        "SQL"
+      ],
+      "missing_skills": [
+        "Docker"
+      ],
+      "overlap_score": 0.75,
+      "questions": [
+        "How have you used Docker in your previous projects to manage application environments?",
+        "Can you describe a time when you had to containerize an existing Python application using Docker?",
+        "What steps do you take to ensure your Docker containers are compatible across different environments?",
+        "How do you handle versioning and sharing of Docker images in your workflow?",
+        "Can you walk me through how you would set up a Docker environment for a FastAPI application from scratch?"
+      ],
+      "seconds": 132.42
+    },
+    {
+      "id": "case-02",
+      "expected": 0.5,
+      "passed": true,
+      "resume_skills": [
+        "Excel",
+        "Tableau"
+      ],
+      "jd_skills": [
+        "Excel",
+        "Python",
+        "SQL",
+        "Tableau"
+      ],
+      "covered_skills": [
+        "Excel",
+        "Tableau"
+      ],
+      "missing_skills": [
+        "Python",
+        "SQL"
+      ],
+      "overlap_score": 0.5,
+      "questions": [
+        "Can you describe a time when you used Python to solve a problem in your previous role?",
+        "How have you applied SQL in your work to extract or analyze data?",
+        "Can you provide an example of a situation where you used Excel to handle complex data analysis?",
+        "How do you ensure data accuracy when working with Excel spreadsheets?",
+        "Can you walk me through a project where you used Tableau to visualize data and how it impacted decision-making?"
+      ],
+      "seconds": 19.5
+    },
+    {
+      "id": "case-03",
+      "expected": 1,
+      "passed": false,
+      "resume_skills": [
+        "CSS",
+        "HTML",
+        "React",
+        "TypeScript"
+      ],
+      "jd_skills": [
+        "CSS",
+        "HTML",
+        "JavaScript",
+        "TypeScript"
+      ],
+      "covered_skills": [
+        "CSS",
+        "HTML",
+        "TypeScript"
+      ],
+      "missing_skills": [
+        "JavaScript"
+      ],
+      "overlap_score": 0.75,
+      "questions": [
+        "How would you explain the difference between JavaScript and TypeScript to someone with no prior experience?",
+        "Can you describe a time when you used JavaScript to solve a problem in a web application?",
+        "How do you handle type errors in TypeScript when they occur during development?",
+        "What specific JavaScript features have you used in your projects, and how did you apply them?",
+        "Can you walk me through how you would implement a feature that requires both JavaScript and TypeScript in a React application?"
+      ],
+      "seconds": 17.31
+    },
+    {
+      "id": "case-04",
+      "expected": 0,
+      "passed": true,
+      "resume_skills": [
+        "Figma",
+        "Photoshop"
+      ],
+      "jd_skills": [
+        "AWS",
+        "Docker",
+        "Kubernetes",
+        "Linux"
+      ],
+      "covered_skills": [],
+      "missing_skills": [
+        "AWS",
+        "Docker",
+        "Kubernetes",
+        "Linux"
+      ],
+      "overlap_score": 0.0,
+      "questions": [
+        "How would you use Figma to design a user interface for a web application that needs to be deployed on AWS?",
+        "Can you describe a time when you used Photoshop to create assets for a project that required integration with Docker containers?",
+        "How do you ensure that the assets you design in Figma are compatible with the Linux environment when deploying to AWS?",
+        "What steps would you take to containerize a web application using Docker and deploy it on AWS using Kubernetes?",
+        "How would you troubleshoot a deployment failure in Kubernetes on AWS after using Figma and Photoshop for the design phase?"
+      ],
+      "seconds": 17.9
+    },
+    {
+      "id": "case-05",
+      "expected": 0.25,
+      "passed": true,
+      "resume_skills": [
+        "Java",
+        "Spring Boot"
+      ],
+      "jd_skills": [
+        "Java",
+        "Kafka",
+        "PostgreSQL",
+        "Redis"
+      ],
+      "covered_skills": [
+        "Java"
+      ],
+      "missing_skills": [
+        "Kafka",
+        "PostgreSQL",
+        "Redis"
+      ],
+      "overlap_score": 0.25,
+      "questions": [
+        "How have you handled data synchronization between Kafka and PostgreSQL in a production environment?",
+        "Can you describe a time when you used Redis to optimize application performance?",
+        "What challenges did you face when integrating Spring Boot with Kafka, and how did you resolve them?",
+        "How do you ensure data consistency when using Redis and PostgreSQL together?",
+        "Can you provide an example of a Kafka stream processing task you've implemented with Spring Boot?"
+      ],
+      "seconds": 21.56
+    },
+    {
+      "id": "case-06",
+      "expected": 0.6,
+      "passed": true,
+      "resume_skills": [
+        "AWS",
+        "Linux",
+        "Terraform"
+      ],
+      "jd_skills": [
+        "AWS",
+        "Docker",
+        "Kubernetes",
+        "Linux",
+        "Terraform"
+      ],
+      "covered_skills": [
+        "AWS",
+        "Linux",
+        "Terraform"
+      ],
+      "missing_skills": [
+        "Docker",
+        "Kubernetes"
+      ],
+      "overlap_score": 0.6,
+      "questions": [
+        "How have you used Docker in your previous roles to manage application environments?",
+        "Can you describe a time when you implemented Kubernetes to handle scaling or orchestration challenges?",
+        "How do you ensure consistency between development and production environments using Docker and Kubernetes?",
+        "What specific AWS services have you used to integrate with Docker and Kubernetes deployments?",
+        "How do you handle resource constraints when deploying Kubernetes clusters on AWS?"
+      ],
+      "seconds": 16.45
+    },
+    {
+      "id": "case-07",
+      "expected": 0.5,
+      "passed": true,
+      "resume_skills": [
+        "Python",
+        "Selenium",
+        "pytest"
+      ],
+      "jd_skills": [
+        "Git",
+        "Jenkins",
+        "Python",
+        "SQL",
+        "Selenium",
+        "pytest"
+      ],
+      "covered_skills": [
+        "Python",
+        "Selenium",
+        "pytest"
+      ],
+      "missing_skills": [
+        "Git",
+        "Jenkins",
+        "SQL"
+      ],
+      "overlap_score": 0.5,
+      "questions": [
+        "How have you used Git in your previous projects to manage code versions and collaborate with team members?",
+        "Can you describe a time when you used Jenkins to automate your testing process?",
+        "How do you handle SQL queries in your Python projects, and can you provide an example of a complex query you've written?",
+        "What specific aspects of Selenium did you focus on when automating tests, and how did you ensure the tests were robust?",
+        "Can you walk me through how you would integrate Jenkins with your Python and Selenium test suite to create a continuous integration pipeline?"
+      ],
+      "seconds": 17.67
+    },
+    {
+      "id": "case-08",
+      "expected": 0.8,
+      "passed": true,
+      "resume_skills": [
+        "NumPy",
+        "PyTorch",
+        "Python",
+        "pandas"
+      ],
+      "jd_skills": [
+        "NumPy",
+        "PyTorch",
+        "Python",
+        "Spark",
+        "pandas"
+      ],
+      "covered_skills": [
+        "NumPy",
+        "PyTorch",
+        "Python",
+        "pandas"
+      ],
+      "missing_skills": [
+        "Spark"
+      ],
+      "overlap_score": 0.8,
+      "questions": [
+        "How have you used Spark in your previous projects?",
+        "Can you describe a time when you had to integrate Spark with PyTorch for a data pipeline?",
+        "What specific challenges did you face when working with Spark and how did you resolve them?",
+        "How do you handle data preprocessing with Spark compared to pandas?",
+        "Can you provide an example of a Spark job you've optimized for performance?"
+      ],
+      "seconds": 20.11
+    },
+    {
+      "id": "case-09",
+      "expected": 0.6667,
+      "passed": true,
+      "resume_skills": [
+        "Android",
+        "Git",
+        "Kotlin"
+      ],
+      "jd_skills": [
+        "Android",
+        "Firebase",
+        "Kotlin"
+      ],
+      "covered_skills": [
+        "Android",
+        "Kotlin"
+      ],
+      "missing_skills": [
+        "Firebase"
+      ],
+      "overlap_score": 0.6667,
+      "questions": [
+        "How have you used Firebase in your previous Android projects?",
+        "Can you walk me through a time when you had to integrate Firebase with an Android app?",
+        "What specific Firebase services have you worked with in Kotlin?",
+        "How do you handle Firebase authentication and data storage in your Android apps?",
+        "Can you describe a situation where Firebase caused a bug in your Android app and how you fixed it?"
+      ],
+      "seconds": 15.39
+    },
+    {
+      "id": "case-10",
+      "expected": 0.3333,
+      "passed": true,
+      "resume_skills": [
+        "Oracle",
+        "SQL"
+      ],
+      "jd_skills": [
+        "MySQL",
+        "PostgreSQL",
+        "SQL"
+      ],
+      "covered_skills": [
+        "SQL"
+      ],
+      "missing_skills": [
+        "MySQL",
+        "PostgreSQL"
+      ],
+      "overlap_score": 0.3333,
+      "questions": [
+        "How would you handle a situation where a critical application using MySQL requires immediate optimization but the team has limited experience with MySQL?",
+        "Can you describe a time when you had to switch from Oracle to PostgreSQL for a specific project? What challenges did you face and how did you overcome them?",
+        "What specific SQL queries have you written that required optimization in PostgreSQL, and how did you measure the improvement?",
+        "How do you ensure data consistency when migrating data from Oracle to PostgreSQL while maintaining the same business logic?",
+        "Can you provide an example of a time when you had to debug a complex SQL query in PostgreSQL that was causing performance issues, and what steps did you take to resolve it?"
+      ],
+      "seconds": 17.92
+    }
+  ]
+}
