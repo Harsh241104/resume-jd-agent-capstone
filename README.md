@@ -17,9 +17,7 @@ if (!(Test-Path .env)) { Copy-Item .env.example .env }
 .\.venv\Scripts\python.exe -m streamlit run src/app.py
 ```
 
-Open the local URL printed by Streamlit. **Demo mode** displays a fixed example
-with 6 of 10 requirements matched (60%). It makes no model calls or traces.
-For a live run, turn demo mode off, paste both texts or upload TXT, Markdown,
+Open the local URL printed by Streamlit. Paste both texts or upload TXT, Markdown,
 text-based PDF or DOCX files, then select **Analyze**. Try the synthetic examples
 in [data](data/sample_queries.json). Download the report before closing the tab.
 Each successful live run replaces the local file `output/prep_sheet.json`.
@@ -41,7 +39,7 @@ scoring and report saving over stdio via `python -m src.agent.mcp_server`.
 ## Tracing
 
 Set the project credentials and regional host in `.env` using [.env.example](.env.example).
-Restart Streamlit after changing credentials. In live mode, enable **Send inputs and
+Restart Streamlit after changing credentials. Enable **Send inputs and
 model outputs to Langfuse** for a synthetic example. See the
 [trace walkthrough](docs/langfuse_traces/README.md). Leave this disabled for private resumes.
 The app runs locally without Langfuse credentials.

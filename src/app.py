@@ -6,6 +6,7 @@ import streamlit as st
 
 from src.agent.graph import build_graph
 from src.config import SETTINGS
+from src.models import GapResult
 from src.tracing import client, make_langfuse_handler
 
 
@@ -52,80 +53,19 @@ def save_output(result: dict) -> str:
     return str(path)
 
 
-DEMO_RESULT = {
-    "resume_skills": [
-        "Docker",
-        "FastAPI",
-        "Git",
-        "Python",
-        "REST APIs",
-        "SQL",
-        "unit testing"
-    ],
-    "jd_skills": [
-        "AWS",
-        "Docker",
-        "FastAPI",
-        "Git",
-        "Kubernetes",
-        "PostgreSQL",
-        "Python",
-        "REST APIs",
-        "system design",
-        "unit testing"
-    ],
-    "covered_skills": [
-        "Docker",
-        "FastAPI",
-        "Git",
-        "Python",
-        "REST APIs",
-        "unit testing"
-    ],
-    "missing_skills": [
-        "AWS",
-        "Kubernetes",
-        "PostgreSQL",
-        "system design"
-    ],
-    "overlap_score": 0.6,
-    "questions": [
-        "How would you deploy a FastAPI application on AWS?",
-        "Describe a time you used Kubernetes with FastAPI.",
-        "How have you worked with PostgreSQL?",
-        "Design a scalable system for high-traffic REST APIs.",
-        "How have you used SQL in production?"
-    ]
-}
-
-
 def main():
     st.set_page_config(page_title="Resume vs JD Interview Prep", layout="wide")
     st.title("Resume vs JD Skill Gap & Interview Prep")
 
-    demo = st.toggle("Demo mode", value=True)
     trace = False
-    if not demo and SETTINGS.langfuse_public_key and SETTINGS.langfuse_secret_key:
+    if SETTINGS.langfuse_public_key and SETTINGS.langfuse_secret_key:
         trace = st.checkbox("Send inputs and model outputs to Langfuse", value=False)
-    if demo:
-        st.caption("Showing the saved sample analysis. Turn off demo mode to analyze your own inputs.")
-
-    if "resume_text" not in st.session_state:
-        st.session_state.resume_text = (
-            "Software engineer with 3 years of experience. "
-            "Skills: Python, SQL, FastAPI, Docker, Git, REST APIs, and unit testing."
-        )
-    if "jd_text" not in st.session_state:
-        st.session_state.jd_text = (
-            "Backend engineer required with Python, FastAPI, PostgreSQL, Docker, "
-            "Kubernetes, AWS, REST APIs, Git, unit testing, and system design."
-        )
 
     col1, col2 = st.columns(2)
     with col1:
         resume_upload = st.file_uploader(
             "Upload resume",
-            type=SUPPORTED_UPLOAD_TYPES, disabled=demo,
+            type=SUPPORTED_UPLOAD_TYPES,
             key="resume_upload",
         )
         try:
@@ -138,11 +78,11 @@ def main():
             if st.session_state.get("resume_upload_id") != upload_id:
                 st.session_state.resume_upload_id = upload_id
                 st.session_state.resume_text = resume_upload_text
-        resume_text = st.text_area("Resume text", height=280, disabled=demo, key="resume_text")
+        resume_text = st.text_area("Resume text", height=280, key="resume_text")
     with col2:
         jd_upload = st.file_uploader(
             "Upload job description",
-            type=SUPPORTED_UPLOAD_TYPES, disabled=demo,
+            type=SUPPORTED_UPLOAD_TYPES,
             key="jd_upload",
         )
         try:
@@ -155,11 +95,9 @@ def main():
             if st.session_state.get("jd_upload_id") != upload_id:
                 st.session_state.jd_upload_id = upload_id
                 st.session_state.jd_text = jd_upload_text
-        jd_text = st.text_area("Job description text", height=280, disabled=demo, key="jd_text")
+        jd_text = st.text_area("Job description text", height=280, key="jd_text")
 
-    if demo:
-        result = DEMO_RESULT
-    elif st.button("Analyze", type="primary"):
+    if st.button("Analyze", type="primary"):
         if not resume_text.strip() or not jd_text.strip():
             st.error("Upload or paste both a resume and a job description.")
             return
@@ -201,7 +139,8 @@ def main():
 
         if handler and handler.last_trace_id:
             st.caption(f"Langfuse trace ID: {handler.last_trace_id}")
-        save_output({k: result[k] for k in DEMO_RESULT})
+        result = GapResult.model_validate(result).model_dump()
+        save_output(result)
         st.session_state["latest_analysis"] = (resume_text, jd_text, result)
     else:
         latest = st.session_state.get("latest_analysis")
@@ -218,13 +157,9 @@ def main():
     st.subheader("Interview questions")
     for index, question in enumerate(result["questions"], start=1):
         st.write(f"{index}. {question}")
-    if demo:
-        st.download_button("Download sample report", json.dumps(result, indent=2),
-                           "sample_prep_sheet.json", "application/json")
-    else:
-        st.success("Prep sheet saved to output/prep_sheet.json")
-        st.download_button("Download report", json.dumps({k: result[k] for k in DEMO_RESULT}, indent=2),
-                           "prep_sheet.json", "application/json")
+    st.success("Prep sheet saved to output/prep_sheet.json")
+    st.download_button("Download report", json.dumps(result, indent=2),
+                       "prep_sheet.json", "application/json")
 
 
 if __name__ == "__main__":
